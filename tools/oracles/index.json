@@ -1,0 +1,1205 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "it-bonus-nido",
+  "cases": [
+    {
+      "id": "default-post2024-isee35k-450-11m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "IT-L207-2024-C209",
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Born >= 2024-01-01, valid ISEE €35,000 <= €40,000 -> POST2024_LOW: 10*327.27 + 327.30 = €3,600.00; fees 11*450 = €4,950.00; net €1,350.00."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "35000.00",
+        "monthlyFeeEur": "450.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_LOW",
+        "nominalAnnualCapCents": "360000",
+        "claimableMaxCapCents": "360000",
+        "standardMonthlyCapCents": "32727",
+        "balancingMonthlyCapCents": "32730",
+        "annualReimbursementCents": "360000",
+        "totalAnnualFeesCents": "495000",
+        "netAnnualCostCents": "135000",
+        "unusedClaimableCapCents": "0",
+        "effectiveCoverageBps": "7273"
+      }
+    },
+    {
+      "id": "post2024-low-fee-250-11m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Fee €250 < €327.27 cap -> rimborso a pie di lista = 11*250 = €2,750.00; net €0.00; unused cap €850.00."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "35000.00",
+        "monthlyFeeEur": "250.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_LOW",
+        "annualReimbursementCents": "275000",
+        "totalAnnualFeesCents": "275000",
+        "netAnnualCostCents": "0",
+        "unusedClaimableCapCents": "85000",
+        "effectiveCoverageBps": "10000",
+        "isReceiptCapped": true
+      }
+    },
+    {
+      "id": "post2024-isee45k-450-11m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Born >= 2024, ISEE €45,000 > €40,000 -> POST2024_BASE: 10*136.37 + 136.30 = €1,500.00; net €3,450.00."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "45000.00",
+        "monthlyFeeEur": "450.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_BASE",
+        "nominalAnnualCapCents": "150000",
+        "standardMonthlyCapCents": "13637",
+        "balancingMonthlyCapCents": "13630",
+        "annualReimbursementCents": "150000",
+        "netAnnualCostCents": "345000",
+        "effectiveCoverageBps": "3030"
+      }
+    },
+    {
+      "id": "pre2024-isee30k-400-8m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5"
+      ],
+      "derivation": [
+        "Born 2023, ISEE €30,000 (25,001-40,000) -> PRE2024_MID; max 8m Jan-Aug 2026: 8*227.27 = €1,818.16; fees €3,200.00; net €1,381.84."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "30000.00",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_MID",
+        "nominalAnnualCapCents": "250000",
+        "claimableMaxCapCents": "181816",
+        "standardMonthlyCapCents": "22727",
+        "balancingMonthlyCapCents": "22730",
+        "maxClaimableMonths": "8",
+        "annualReimbursementCents": "181816",
+        "totalAnnualFeesCents": "320000",
+        "netAnnualCostCents": "138184",
+        "unusedClaimableCapCents": "0",
+        "effectiveCoverageBps": "5682"
+      }
+    },
+    {
+      "id": "pre2024-isee20k-400-8m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5"
+      ],
+      "derivation": [
+        "Born 2023, ISEE €20,000 <= €25,000.99 -> PRE2024_LOW; max 8m Jan-Aug 2026: 8*272.73 = €2,181.84; fees €3,200.00; net €1,018.16."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "20000.00",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_LOW",
+        "nominalAnnualCapCents": "300000",
+        "claimableMaxCapCents": "218184",
+        "standardMonthlyCapCents": "27273",
+        "balancingMonthlyCapCents": "27270",
+        "annualReimbursementCents": "218184",
+        "totalAnnualFeesCents": "320000",
+        "netAnnualCostCents": "101816",
+        "unusedClaimableCapCents": "0",
+        "effectiveCoverageBps": "6818"
+      }
+    },
+    {
+      "id": "pre2024-isee45k-400-8m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5"
+      ],
+      "derivation": [
+        "Born 2023, ISEE €45,000 > €40,000 -> PRE2024_BASE; max 8m: 8*136.37 = €1,090.96; net €2,109.04."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "45000.00",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_BASE",
+        "nominalAnnualCapCents": "150000",
+        "claimableMaxCapCents": "109096",
+        "annualReimbursementCents": "109096",
+        "netAnnualCostCents": "210904",
+        "effectiveCoverageBps": "3409"
+      }
+    },
+    {
+      "id": "cliff-post2024-exact-40000-00",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Exact €40,000.00 ISEE for born >= 2024 -> POST2024_LOW €3,600.00."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "40000.00",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_LOW",
+        "annualReimbursementCents": "360000",
+        "netAnnualCostCents": "80000"
+      }
+    },
+    {
+      "id": "cliff-post2024-40000-01",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "€40,000.01 ISEE for born >= 2024 -> drops €2,100 to POST2024_BASE €1,500.00."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "40000.01",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_BASE",
+        "annualReimbursementCents": "150000",
+        "netAnnualCostCents": "290000"
+      }
+    },
+    {
+      "id": "cliff-pre2024-exact-25000-99",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Exact €25,000.99 ISEE for born 2023 -> PRE2024_LOW (8*272.73 = €2,181.84)."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "25000.99",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_LOW",
+        "annualReimbursementCents": "218184",
+        "netAnnualCostCents": "101816"
+      }
+    },
+    {
+      "id": "cliff-pre2024-exact-25001-00",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "€25,001.00 ISEE for born 2023 -> PRE2024_MID (8*227.27 = €1,818.16)."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "25001.00",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_MID",
+        "annualReimbursementCents": "181816",
+        "netAnnualCostCents": "138184"
+      }
+    },
+    {
+      "id": "cliff-pre2024-exact-40000-00",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "€40,000.00 ISEE for born 2023 -> PRE2024_MID (8*227.27 = €1,818.16)."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "40000.00",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_MID",
+        "annualReimbursementCents": "181816"
+      }
+    },
+    {
+      "id": "cliff-pre2024-40000-01",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "€40,000.01 ISEE for born 2023 -> PRE2024_BASE (8*136.37 = €1,090.96)."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "40000.01",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_BASE",
+        "annualReimbursementCents": "109096"
+      }
+    },
+    {
+      "id": "post2024-no-valid-isee-11m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S4"
+      ],
+      "derivation": [
+        "Missing/non-compliant ISEE -> base €1,500.00 regardless of ISEE input."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "0",
+        "iseeMinorenniEur": "10000.00",
+        "monthlyFeeEur": "450.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_BASE",
+        "annualReimbursementCents": "150000",
+        "netAnnualCostCents": "345000"
+      }
+    },
+    {
+      "id": "pre2024-no-valid-isee-8m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S4"
+      ],
+      "derivation": [
+        "Missing/non-compliant ISEE for born 2023 -> PRE2024_BASE (8*136.37 = €1,090.96)."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "0",
+        "iseeMinorenniEur": "10000.00",
+        "monthlyFeeEur": "400.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_BASE",
+        "annualReimbursementCents": "109096",
+        "netAnnualCostCents": "210904"
+      }
+    },
+    {
+      "id": "post2024-10-months-no-balancing",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "10 months -> 10*327.27 = €3,272.70; 11th balancing installment not triggered; unused cap €327.30."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "35000.00",
+        "monthlyFeeEur": "450.00",
+        "monthsAttended": "10"
+      },
+      "expected": {
+        "hasEleventhMonth": false,
+        "eleventhReimbCents": "0",
+        "annualReimbursementCents": "327270",
+        "netAnnualCostCents": "122730",
+        "unusedClaimableCapCents": "32730"
+      }
+    },
+    {
+      "id": "post2024-1-month-single",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "1 attended month -> €327.27 reimbursed out of €450.00 fee; net €122.73."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "35000.00",
+        "monthlyFeeEur": "450.00",
+        "monthsAttended": "1"
+      },
+      "expected": {
+        "annualReimbursementCents": "32727",
+        "totalAnnualFeesCents": "45000",
+        "netAnnualCostCents": "12273"
+      }
+    },
+    {
+      "id": "post2024-11th-month-between-327-27-and-327-30",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Fee €327.29/mo * 11m: months 1-10 capped at €327.27 (€3,272.70) + month 11 min(327.29, 327.30)=€327.29 -> €3,599.99; net €0.20."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "35000.00",
+        "monthlyFeeEur": "327.29",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "monthlyReimbursementCents": "32727",
+        "eleventhReimbCents": "32729",
+        "annualReimbursementCents": "359999",
+        "totalAnnualFeesCents": "360019",
+        "netAnnualCostCents": "20"
+      }
+    },
+    {
+      "id": "post2024-base-11th-month-between-136-30-and-136-37",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Fee €136.35/mo * 11m under base tier: 10*136.35 + min(136.35, 136.30) = €1,499.80; net €0.05."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "50000.00",
+        "monthlyFeeEur": "136.35",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "monthlyReimbursementCents": "13635",
+        "eleventhReimbCents": "13630",
+        "annualReimbursementCents": "149980",
+        "totalAnnualFeesCents": "149985",
+        "netAnnualCostCents": "5"
+      }
+    },
+    {
+      "id": "post2024-zero-fee-11m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "€0.00 monthly fee -> €0.00 reimbursement, 0 bps coverage."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "20000.00",
+        "monthlyFeeEur": "0.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "annualReimbursementCents": "0",
+        "totalAnnualFeesCents": "0",
+        "netAnnualCostCents": "0",
+        "effectiveCoverageBps": "0"
+      }
+    },
+    {
+      "id": "pre2024-low-fee-200-8m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Born 2023, €200/mo * 8m -> capped at actual fee €1,600.00; net €0.00; unused claimable cap €581.84."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "20000.00",
+        "monthlyFeeEur": "200.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "annualReimbursementCents": "160000",
+        "netAnnualCostCents": "0",
+        "unusedClaimableCapCents": "58184",
+        "effectiveCoverageBps": "10000"
+      }
+    },
+    {
+      "id": "pre2024-1-month-jan-only",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "Born 2023, 1 month at €350 -> €272.73 reimbursed, net €77.27."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "20000.00",
+        "monthlyFeeEur": "350.00",
+        "monthsAttended": "1"
+      },
+      "expected": {
+        "annualReimbursementCents": "27273",
+        "netAnnualCostCents": "7727"
+      }
+    },
+    {
+      "id": "post2024-isee-zero-11m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026"
+      ],
+      "derivation": [
+        "€0.00 ISEE Minorenni -> POST2024_LOW €3,600.00; fees €5,500.00; net €1,900.00."
+      ],
+      "input": {
+        "benefitMode": "asilo_nido",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "0.00",
+        "monthlyFeeEur": "500.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_LOW",
+        "annualReimbursementCents": "360000",
+        "netAnnualCostCents": "190000"
+      }
+    },
+    {
+      "id": "supporto-post2024-low-3600",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5-2"
+      ],
+      "derivation": [
+        "Supporto domiciliare lump sum for born >= 2024, ISEE €35,000 -> full €3,600.00 unica soluzione."
+      ],
+      "input": {
+        "benefitMode": "supporto_domiciliare",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "35000.00",
+        "monthlyFeeEur": "0.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_LOW",
+        "annualReimbursementCents": "360000",
+        "totalAnnualFeesCents": "0",
+        "netAnnualCostCents": "0",
+        "unusedClaimableCapCents": "0"
+      }
+    },
+    {
+      "id": "supporto-post2024-high-1500",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5-2"
+      ],
+      "derivation": [
+        "Supporto domiciliare lump sum for born >= 2024, ISEE €50,000 -> €1,500.00."
+      ],
+      "input": {
+        "benefitMode": "supporto_domiciliare",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "50000.00",
+        "monthlyFeeEur": "0.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_BASE",
+        "annualReimbursementCents": "150000"
+      }
+    },
+    {
+      "id": "supporto-post2024-no-isee-1500",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S4"
+      ],
+      "derivation": [
+        "Supporto domiciliare with no valid ISEE -> base €1,500.00 lump sum."
+      ],
+      "input": {
+        "benefitMode": "supporto_domiciliare",
+        "birthCohort": "born_2024_or_later",
+        "hasValidIsee": "0",
+        "iseeMinorenniEur": "15000.00",
+        "monthlyFeeEur": "0.00",
+        "monthsAttended": "11"
+      },
+      "expected": {
+        "tierCode": "POST2024_BASE",
+        "annualReimbursementCents": "150000"
+      }
+    },
+    {
+      "id": "supporto-pre2024-low-3000",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5-2"
+      ],
+      "derivation": [
+        "Supporto domiciliare lump sum for born 2023 (< 3 at application), ISEE €20,000 -> full €3,000.00 unica soluzione."
+      ],
+      "input": {
+        "benefitMode": "supporto_domiciliare",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "20000.00",
+        "monthlyFeeEur": "0.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_LOW",
+        "annualReimbursementCents": "300000",
+        "claimableMaxCapCents": "300000"
+      }
+    },
+    {
+      "id": "supporto-pre2024-mid-2500",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5-2"
+      ],
+      "derivation": [
+        "Supporto domiciliare lump sum for born 2023, ISEE €30,000 -> €2,500.00."
+      ],
+      "input": {
+        "benefitMode": "supporto_domiciliare",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "30000.00",
+        "monthlyFeeEur": "0.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_MID",
+        "annualReimbursementCents": "250000"
+      }
+    },
+    {
+      "id": "supporto-pre2024-base-1500",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-bonus-nido-2026",
+      "evaluationDate": "2026-04-15",
+      "sourceRefs": [
+        "INPS-CIRC-29-2026-S5-2"
+      ],
+      "derivation": [
+        "Supporto domiciliare lump sum for born 2023, ISEE €45,000 -> €1,500.00."
+      ],
+      "input": {
+        "benefitMode": "supporto_domiciliare",
+        "birthCohort": "born_before_2024",
+        "hasValidIsee": "1",
+        "iseeMinorenniEur": "45000.00",
+        "monthlyFeeEur": "0.00",
+        "monthsAttended": "8"
+      },
+      "expected": {
+        "tierCode": "PRE2024_BASE",
+        "annualReimbursementCents": "150000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "35,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "35000.00",
+          3500000
+        ],
+        [
+          "25000.99",
+          2500099
+        ],
+        [
+          "40000.00",
+          4000000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ],
+        [
+          "abc",
+          null
+        ]
+      ],
+      "basis": "IT-NIDO-AMOUNT: Strict EUR euro-cent parser (2 decimals, ungrouped, unsigned, 0..1,000,000.00)"
+    },
+    "fields": {
+      "iseeField": {
+        "field": "iseeMinorenniEur",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "valid": [
+          "35000.00",
+          360000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "35000.123",
+            null
+          ]
+        ],
+        "basis": "IT-NIDO-FIELD-ISEE: ISEE Minorenni must be valid non-negative EUR up to €1,000,000.00"
+      },
+      "monthlyFeeField": {
+        "field": "monthlyFeeEur",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "valid": [
+          "450.00",
+          360000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "xyz",
+            null
+          ],
+          [
+            "5000.01",
+            null
+          ],
+          [
+            "450.999",
+            null
+          ]
+        ],
+        "basis": "IT-NIDO-FIELD-FEE: Eligible monthly nursery fee must be 0..5,000.00 EUR"
+      },
+      "monthsPost2024Field": {
+        "field": "monthsAttended",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "valid": [
+          "11",
+          360000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "12",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "IT-NIDO-FIELD-MONTHS-POST2024: Born >= 2024-01-01 accepts 1..11 billable months"
+      },
+      "monthsPre2024CapField": {
+        "field": "monthsAttended",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "valid": [
+          {
+            "birthCohort": "born_before_2024",
+            "monthsAttended": "8"
+          },
+          181816
+        ],
+        "cases": [
+          [
+            {
+              "birthCohort": "born_before_2024",
+              "monthsAttended": "9"
+            },
+            null
+          ],
+          [
+            {
+              "birthCohort": "born_before_2024",
+              "monthsAttended": "10"
+            },
+            null
+          ],
+          [
+            {
+              "birthCohort": "born_before_2024",
+              "monthsAttended": "11"
+            },
+            null
+          ]
+        ],
+        "basis": "INPS Circolare n. 29/2026 §5: Born 2023 cohort limited to 8 months (Jan-Aug 2026); 9..11 rejected"
+      },
+      "benefitModeEnumField": {
+        "field": "benefitMode",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "valid": [
+          "asilo_nido",
+          360000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "both",
+            null
+          ],
+          [
+            "invalid",
+            null
+          ]
+        ],
+        "basis": "INPS Circolare n. 29/2026 §3: Benefit mode enum is strictly asilo_nido or supporto_domiciliare (mutually exclusive)"
+      },
+      "birthCohortEnumField": {
+        "field": "birthCohort",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "valid": [
+          "born_2024_or_later",
+          360000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "born_2022",
+            null
+          ],
+          [
+            "invalid",
+            null
+          ]
+        ],
+        "basis": "L. 207/2024 & INPS 29/2026: Birth cohort enum accepts born_2024_or_later or born_before_2024 (2023)"
+      },
+      "hasValidIseeEnumField": {
+        "field": "hasValidIsee",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "valid": [
+          "1",
+          360000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            "yes",
+            null
+          ]
+        ],
+        "basis": "INPS Circolare n. 29/2026 §4: Valid ISEE flag accepts 1 or 0"
+      }
+    },
+    "boundaries": {
+      "post2024Isee40kCliff": {
+        "field": "iseeMinorenniEur",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          "39999.99",
+          360000
+        ],
+        "at": [
+          "40000.00",
+          360000
+        ],
+        "after": [
+          "40000.01",
+          150000
+        ],
+        "basis": "L. 207/2024 & INPS 29/2026: Born >= 2024 ISEE cliff at €40,000.00 (€3,600 vs €1,500)"
+      },
+      "pre2024Isee25kCliff": {
+        "field": "iseeMinorenniEur",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          {
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "25000.98",
+            "monthsAttended": "8"
+          },
+          218184
+        ],
+        "at": [
+          {
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "25000.99",
+            "monthsAttended": "8"
+          },
+          218184
+        ],
+        "after": [
+          {
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "25001.00",
+            "monthsAttended": "8"
+          },
+          181816
+        ],
+        "basis": "INPS 29/2026: Born 2023 low-to-mid ISEE boundary at €25,000.99 vs €25,001.00 (8m: €2,181.84 vs €1,818.16)"
+      },
+      "pre2024Isee40kCliff": {
+        "field": "iseeMinorenniEur",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          {
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "39999.99",
+            "monthsAttended": "8"
+          },
+          181816
+        ],
+        "at": [
+          {
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "40000.00",
+            "monthsAttended": "8"
+          },
+          181816
+        ],
+        "after": [
+          {
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "40000.01",
+            "monthsAttended": "8"
+          },
+          109096
+        ],
+        "basis": "INPS 29/2026: Born 2023 mid-to-base ISEE boundary at €40,000.00 (8m: €1,818.16 vs €1,090.96)"
+      },
+      "receiptCapBoundaryPost2024": {
+        "field": "monthlyFeeEur",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          "327.26",
+          359986
+        ],
+        "at": [
+          "327.27",
+          359997
+        ],
+        "after": [
+          "327.30",
+          360000
+        ],
+        "basis": "INPS 29/2026: Rimborso a pie di lista across 10*327.27 + 1*327.30 balancing installment"
+      },
+      "receiptCapBoundaryBase": {
+        "field": "monthlyFeeEur",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          {
+            "iseeMinorenniEur": "50000.00",
+            "monthlyFeeEur": "136.30"
+          },
+          149930
+        ],
+        "at": [
+          {
+            "iseeMinorenniEur": "50000.00",
+            "monthlyFeeEur": "136.35"
+          },
+          149980
+        ],
+        "after": [
+          {
+            "iseeMinorenniEur": "50000.00",
+            "monthlyFeeEur": "136.37"
+          },
+          150000
+        ],
+        "basis": "INPS 29/2026: Base tier 10*136.37 + 1*136.30 balancing installment exact cent behavior"
+      },
+      "eleventhMonthBoundary": {
+        "field": "monthsAttended",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          "9",
+          294543
+        ],
+        "at": [
+          "10",
+          327270
+        ],
+        "after": [
+          "11",
+          360000
+        ],
+        "basis": "INPS 29/2026: 10 standard installments (€327.27) + 11th balancing installment (€327.30)"
+      },
+      "supportoLumpSumVsNido": {
+        "field": "benefitMode",
+        "outputId": "annualReimbursementCents",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          {
+            "benefitMode": "asilo_nido",
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "20000.00",
+            "monthsAttended": "8"
+          },
+          218184
+        ],
+        "at": [
+          {
+            "benefitMode": "supporto_domiciliare",
+            "birthCohort": "born_before_2024",
+            "iseeMinorenniEur": "20000.00",
+            "monthsAttended": "8"
+          },
+          300000
+        ],
+        "after": [
+          {
+            "benefitMode": "supporto_domiciliare",
+            "birthCohort": "born_2024_or_later",
+            "iseeMinorenniEur": "35000.00",
+            "monthsAttended": "11"
+          },
+          360000
+        ],
+        "basis": "INPS 29/2026 §5.2: Supporto domiciliare pays full annual lump sum (€3,000 / €3,600) vs 8m nursery cap (€2,181.84)"
+      }
+    }
+  }
+}

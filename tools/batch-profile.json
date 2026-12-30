@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IT-NIDO-AMOUNT: Strict EUR euro-cent parser (2 decimals, ungrouped, unsigned, 0..1,000,000.00)",
+      "regional": true
+    },
+    "iseeField": {
+      "kind": "field",
+      "basis": "IT-NIDO-FIELD-ISEE: ISEE Minorenni must be valid non-negative EUR up to €1,000,000.00",
+      "regional": true
+    },
+    "monthlyFeeField": {
+      "kind": "field",
+      "basis": "IT-NIDO-FIELD-FEE: Eligible monthly nursery fee must be 0..5,000.00 EUR",
+      "regional": true
+    },
+    "monthsPost2024Field": {
+      "kind": "field",
+      "basis": "IT-NIDO-FIELD-MONTHS-POST2024: Born >= 2024-01-01 accepts 1..11 billable months",
+      "regional": true
+    },
+    "monthsPre2024CapField": {
+      "kind": "field",
+      "basis": "INPS Circolare n. 29/2026 §5: Born 2023 cohort limited to 8 months (Jan-Aug 2026); 9..11 rejected",
+      "regional": true
+    },
+    "benefitModeEnumField": {
+      "kind": "field",
+      "basis": "INPS Circolare n. 29/2026 §3: Benefit mode enum is strictly asilo_nido or supporto_domiciliare (mutually exclusive)",
+      "regional": true
+    },
+    "birthCohortEnumField": {
+      "kind": "field",
+      "basis": "L. 207/2024 & INPS 29/2026: Birth cohort enum accepts born_2024_or_later or born_before_2024 (2023)",
+      "regional": true
+    },
+    "hasValidIseeEnumField": {
+      "kind": "field",
+      "basis": "INPS Circolare n. 29/2026 §4: Valid ISEE flag accepts 1 or 0",
+      "regional": true
+    },
+    "post2024Isee40kCliff": {
+      "kind": "boundary",
+      "basis": "L. 207/2024 & INPS 29/2026: Born >= 2024 ISEE cliff at €40,000.00 (€3,600 vs €1,500)",
+      "regional": true
+    },
+    "pre2024Isee25kCliff": {
+      "kind": "boundary",
+      "basis": "INPS 29/2026: Born 2023 low-to-mid ISEE boundary at €25,000.99 vs €25,001.00 (8m: €2,181.84 vs €1,818.16)",
+      "regional": true
+    },
+    "pre2024Isee40kCliff": {
+      "kind": "boundary",
+      "basis": "INPS 29/2026: Born 2023 mid-to-base ISEE boundary at €40,000.00 (8m: €1,818.16 vs €1,090.96)",
+      "regional": true
+    },
+    "receiptCapBoundaryPost2024": {
+      "kind": "boundary",
+      "basis": "INPS 29/2026: Rimborso a pie di lista across 10*327.27 + 1*327.30 balancing installment",
+      "regional": true
+    },
+    "receiptCapBoundaryBase": {
+      "kind": "boundary",
+      "basis": "INPS 29/2026: Base tier 10*136.37 + 1*136.30 balancing installment exact cent behavior",
+      "regional": true
+    },
+    "eleventhMonthBoundary": {
+      "kind": "boundary",
+      "basis": "INPS 29/2026: 10 standard installments (€327.27) + 11th balancing installment (€327.30)",
+      "regional": true
+    },
+    "supportoLumpSumVsNido": {
+      "kind": "boundary",
+      "basis": "INPS 29/2026 §5.2: Supporto domiciliare pays full annual lump sum (€3,000 / €3,600) vs 8m nursery cap (€2,181.84)",
+      "regional": true
+    }
+  }
+}

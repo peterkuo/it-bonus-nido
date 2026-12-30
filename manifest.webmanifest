@@ -1,0 +1,14 @@
+{
+  "name": "Bonus Asilo Nido 2026 (INPS Italia)",
+  "short_name": "Bonus Nido IT",
+  "description": "Calcolatore Bonus Asilo Nido INPS 2026 (Circolare n. 29/2026): fino a € 3.600/anno (10 × € 327,27 + € 327,30) per nati dal 2024, soglie ISEE Minorenni neutralizzato AUU, limite 8 mesi gen–ago 2026 per nati 2023 e supporto domiciliare — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
